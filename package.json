@@ -1,0 +1,54 @@
+{
+  "name": "@justin020823/dsh-harness-palette",
+  "version": "1.7.1",
+  "description": "Multiple color schemes and custom palettes for DeepSeek Harness.",
+  "license": "MIT",
+  "author": "Justin020823",
+  "homepage": "https://github.com/Justin020823/dsh-harness-palette#readme",
+  "bugs": {
+    "url": "https://github.com/Justin020823/dsh-harness-palette/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Justin020823/dsh-harness-palette.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "palette",
+    "color-scheme"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
